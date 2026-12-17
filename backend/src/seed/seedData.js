@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import bcrypt from 'bcryptjs';
 import { connectDB } from '../config/db.js';
 import User from '../models/User.js';
@@ -844,7 +846,7 @@ export async function runSeed({ closeAfter = true } = {}) {
   return summary;
 }
 
-if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   runSeed({ closeAfter: true }).catch((err) => {
     console.error('Seed failed:', err);
     process.exit(1);
