@@ -1,0 +1,21 @@
+import 'dotenv/config';
+import { connectDB } from './config/db.js';
+import { createApp } from './app.js';
+
+const PORT = process.env.PORT || 5000;
+
+async function start() {
+  try {
+    await connectDB(process.env.MONGODB_URI);
+    console.log('MongoDB connected successfully');
+    const app = createApp();
+    app.listen(PORT, () => {
+      console.log(`HunarHub API running on port ${PORT} (${process.env.NODE_ENV || 'development'})`);
+    });
+  } catch (err) {
+    console.error('Failed to start HunarHub API:', err.message);
+    process.exit(1);
+  }
+}
+
+start();

@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #FAF7F2;
+    color: #1C1917;
+  }
+
+  h1, h2, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Warm handcrafted custom utility accents */
+.bg-earthy-hero {
+  background: linear-gradient(135deg, #7C2D12 0%, #9A3412 45%, #14532D 100%);
+}
+
+.card-craft {
+  background-color: #FFFFFF;
+  border: 1px solid #E7E0D6;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px -4px rgba(124, 45, 18, 0.06);
+}
